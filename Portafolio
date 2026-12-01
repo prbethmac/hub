@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Bethermyt — Automatización Operativa y Aplicaciones Web B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Editorial Design Tokens & Base Styles
+       ========================================================================== */
+    :root {
+      --bg-alabaster: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-warm: #F1EFE9;
+      --bg-forest: #0F3D2E;
+      --bg-forest-deep: #09271D;
+      --ink-forest: #0F3D2E;
+      --ink-body: #1E2925;
+      --ink-muted: #55635E;
+      --ink-on-dark: #F8F7F4;
+      --ink-on-dark-muted: #C8D6D1;
+      --accent-amber: #B45309;
+      --accent-amber-hover: #92400E;
+      --accent-amber-soft: #FEF3C7;
+      --border-hairline: #E2DDD2;
+      --border-strong: #C9C2B4;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 12px 32px -12px rgba(15, 61, 46, 0.08);
+      --shadow-modal: 0 24px 60px -15px rgba(9, 39, 29, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, select, textarea, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* ==========================================================================
+       Navigation Bar
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 520px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-forest);
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.1;
+      padding: 0.9rem 1.35rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1.05rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-forest {
+      background: var(--bg-forest);
+      color: var(--ink-on-dark);
+      border-color: var(--bg-forest);
+    }
+
+    .btn-forest:hover {
+      background: var(--bg-forest-deep);
+      border-color: var(--bg-forest-deep);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #FFFFFF;
+      border-color: var(--accent-amber);
+    }
+
+    .btn-amber:hover {
+      background: var(--accent-amber-hover);
+      border-color: var(--accent-amber-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-forest);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-forest);
+      background: var(--bg-warm);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink-on-dark);
+      border-color: rgba(248, 247, 244, 0.25);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(248, 247, 244, 0.45);
+    }
+
+    /* ==========================================================================
+       Hero Section & Fit Distinction
+       ========================================================================== */
+    .hero {
+      padding: 3.5rem 0 3.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 4.75rem 0 4rem;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber-hover);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      margin: 1.25rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink-forest);
+      max-width: 21ch;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-amber);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      margin: 1.2rem 0 0;
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.85rem;
+    }
+
+    .fit-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .fit-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .fit-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--ink-forest);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .fit-card.amber-border {
+      border-left-color: var(--accent-amber);
+    }
+
+    .fit-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+    }
+
+    .fit-card h2 {
+      margin: 0.3rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+    }
+
+    .fit-card p {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Section Headers
+       ========================================================================== */
+    .section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink-forest);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    /* ==========================================================================
+       Filter Bar & Case Cards
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink-forest);
+      color: var(--ink-forest);
+    }
+
+    .filter-btn.is-active {
+      background: var(--bg-forest);
+      color: var(--ink-on-dark);
+      border-color: var(--bg-forest);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .cases-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .case-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .case-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-forest);
+      background: var(--bg-warm);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .case-domain {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .case-card h3 {
+      margin: 0.85rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--ink-forest);
+    }
+
+    .case-summary {
+      margin: 0.65rem 0 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .case-highlights {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.89rem;
+      color: var(--ink-body);
+    }
+
+    .case-highlights li {
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .case-highlights li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .case-stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.1rem;
+    }
+
+    .stack-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .case-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Fictional Sample Preview ("Comercializadora El Ávila")
+       ========================================================================== */
+    .demo-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .demo-toolbar {
+      background: var(--bg-forest);
+      color: var(--ink-on-dark);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .demo-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.75rem;
+      }
+    }
+
+    .demo-company-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .demo-company-note {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .demo-toggle-group {
+      display: inline-flex;
+      background: var(--bg-forest-deep);
+      padding: 0.28rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(248, 247, 244, 0.16);
+      gap: 0.25rem;
+    }
+
+    .demo-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-toggle-btn.is-active {
+      background: var(--accent-amber);
+      color: #FFFFFF;
+    }
+
+    .demo-body {
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 760px) {
+      .demo-body {
+        padding: 1.75rem;
+      }
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (min-width: 760px) {
+      .kpi-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      margin-top: 0.25rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    table.sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+      min-width: 580px;
+    }
+
+    table.sample-table th {
+      background: var(--bg-warm);
+      color: var(--ink-forest);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    table.sample-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    table.sample-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .status-warn {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+
+    .status-ok {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    .status-amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber-hover);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+    }
+
+    .demo-caption {
+      margin: 1rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Packages / Service Tiers & 3-Step Process
+       ========================================================================== */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 860px) {
+      .packages-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pkg-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .pkg-card.featured {
+      background: var(--bg-forest);
+      color: var(--ink-on-dark);
+      border-color: var(--bg-forest);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pkg-tier {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+    }
+
+    .pkg-card.featured .pkg-tier {
+      color: #FCD34D;
+    }
+
+    .pkg-card h3 {
+      margin: 0.4rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .pkg-card.featured h3 {
+      color: #FFFFFF;
+    }
+
+    .pkg-desc {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .pkg-card.featured .pkg-desc {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .pkg-list {
+      margin: 1rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .pkg-card.featured .pkg-list {
+      color: var(--ink-on-dark);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (min-width: 780px) {
+      .steps-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .step-badge {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .step-card h4 {
+      margin: 0.25rem 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-forest);
+    }
+
+    .step-card p {
+      margin: 0.4rem 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Contact & WhatsApp Message Generator
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+      }
+    }
+
+    .generator-box,
+    .direct-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-alabaster);
+      color: var(--ink-body);
+      font-size: 0.94rem;
+      padding: 0.78rem 0.95rem;
+    }
+
+    .form-control:focus {
+      background: var(--bg-surface);
+      border-color: var(--ink-forest);
+      outline: none;
+    }
+
+    textarea.form-control {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .gen-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .feedback-line {
+      margin: 0.7rem 0 0;
+      min-height: 1.25rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+    }
+
+    .direct-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+    }
+
+    .direct-card p {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-list {
+      margin-top: 1.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item-title {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .contact-item-value {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-forest);
+    }
+
+    .contact-item-value:hover {
+      color: var(--accent-amber);
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .footer {
+      background: var(--bg-forest);
+      color: var(--ink-on-dark-muted);
+      padding: 2rem 0;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 680px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer strong {
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       Case Study Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(9, 39, 29, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      padding: 1.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        padding: 2rem;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-title {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink-forest);
+      line-height: 1.2;
+    }
+
+    .close-btn {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-forest);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-forest);
+      color: #FFFFFF;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.25rem 0 1rem;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-alabaster);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background: var(--bg-forest);
+      color: #FFFFFF;
+      border-color: var(--bg-forest);
+    }
+
+    .modal-content-box {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .modal-content-box p {
+      margin: 0 0 0.75rem;
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    .modal-content-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--ink-body);
+    }
+
+    .modal-content-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand-block">
+        <a href="#" class="brand-name">Pedro Bethermyt</a>
+        <span class="brand-sub">Automatización Operativa B2B</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#casos">Casos</a>
+        <a href="#muestra">Muestra visual</a>
+        <a href="#paquetes">Enfoques</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a
+        href="https://wa.me/584121976629?text=Hola%20Pedro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20automatizar%20un%20proceso%20operativo."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-forest btn-sm"
+      >
+        WhatsApp directo
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section & Fit Distinction -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Portafolio B2B · Dueños de empresa, gerentes y emprendedores</span>
+        <h1>Menos hojas sueltas y chats; <em>más control real</em> en su operación.</h1>
+        <p class="hero-lead">
+          Diseño aplicaciones web conectadas a hojas de cálculo con reglas de negocio, validaciones y trazabilidad para que su equipo registre rápido, reduzca errores manuales y tenga visibilidad clara de inventario, pedidos y ventas.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#casos" class="btn btn-forest">Explorar casos anonimizados</a>
+          <a href="#muestra" class="btn btn-outline">Ver muestra visual ficticia</a>
+          <a href="#contacto" class="btn btn-amber">Consultar por WhatsApp</a>
+        </div>
+
+        <div class="fit-strip">
+          <div class="fit-card">
+            <span class="fit-tag">Para quién encaja · Etapa 01</span>
+            <h2>Emprendedores y negocios en crecimiento</h2>
+            <p>
+              Ordenan registros dispersos, cotizaciones, cálculos manuales y reportes recurrentes mediante herramientas ágiles y de bajo costo operativo, sin instalar software pesado.
+            </p>
+          </div>
+          <div class="fit-card amber-border">
+            <span class="fit-tag">Para quién encaja · Etapa 02</span>
+            <h2>Empresas, plantas y distribuidoras</h2>
+            <p>
+              Controlan inventario multicapa y por lote, permisos por perfil, cartera asignada por vendedor, pedidos en campo, devoluciones y trazabilidad de movimientos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Case Study Cards with Filters & Modal -->
+    <section id="casos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Experiencia real anonimizada</span>
+          <h2 class="section-title">Casos de aplicación operativa</h2>
+          <p class="section-desc">
+            Proyectos reales presentados sin datos sensibles ni nombres confidenciales. Filtra por área o abre el detalle por pestañas para revisar cómo se resolvió cada fricción.
+          </p>
+        </div>
+
+        <div id="filter-bar" class="filter-row" role="group" aria-label="Filtrar casos por categoría">
+          <button type="button" class="filter-btn is-active" data-filter="todos">Todos los casos</button>
+          <button type="button" class="filter-btn" data-filter="inventario">Producción e inventario</button>
+          <button type="button" class="filter-btn" data-filter="ventas">Pedidos, cotizaciones y ventas</button>
+        </div>
+
+        <div id="cases-grid" class="cases-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Fictional Sample Preview ("Comercializadora El Ávila") -->
+    <section id="muestra" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Muestra visual de referencia · 100% datos ficticios</span>
+          <h2 class="section-title">Comercializadora El Ávila (Ejemplo ilustrativo)</h2>
+          <p class="section-desc">
+            Ejemplo construido con empresa, productos y cifras inventadas para ilustrar la diferencia entre llevar el control manual en hojas dispersas frente a un flujo estructurado.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div>
+              <h3 class="demo-company-title">Comercializadora El Ávila · Vista de referencia</h3>
+              <p class="demo-company-note">Datos ficticios de demostración — sin información de clientes ni operaciones reales.</p>
+            </div>
+            <div class="demo-toggle-group" role="tablist" aria-label="Cambiar vista de muestra ficticia">
+              <button
+                type="button"
+                id="tab-before"
+                class="demo-toggle-btn"
+                role="tab"
+                aria-selected="false"
+                onclick="switchDemoView('before')"
+              >
+                Antes (desorden manual)
+              </button>
+              <button
+                type="button"
+                id="tab-after"
+                class="demo-toggle-btn is-active"
+                role="tab"
+                aria-selected="true"
+                onclick="switchDemoView('after')"
+              >
+                Después (control estructurado)
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <div id="demo-kpis" class="kpi-strip"></div>
+            <div class="table-wrap">
+              <table class="sample-table">
+                <thead id="demo-thead"></thead>
+                <tbody id="demo-tbody"></tbody>
+              </table>
+            </div>
+            <p id="demo-caption" class="demo-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Packages / Tiers & 3-Step Process -->
+    <section id="paquetes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Alcance modular</span>
+          <h2 class="section-title">Enfoques según la etapa de tu operación</h2>
+          <p class="section-desc">
+            Cada proyecto se dimensiona según el nivel de complejidad, reglas de validación y usuarios involucrados, aprovechando herramientas prácticas sin costos de licencia pesados.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="pkg-card">
+            <div>
+              <span class="pkg-tier">Enfoque 01</span>
+              <h3>Operación Express</h3>
+              <p class="pkg-desc">
+                Ideal para ordenar un proceso puntual que hoy consume horas en hojas de cálculo o consolidaciones manuales.
+              </p>
+              <ul class="pkg-list">
+                <li>Estandarización de estructura de datos y validaciones clave.</li>
+                <li>Automatización de cálculos, resúmenes o reportes recurrentes.</li>
+                <li>Guía práctica de uso para el equipo.</li>
+              </ul>
+            </div>
+            <a href="#contacto" onclick="selectTopicFromPkg('automatización de hojas, reportes y procesos manuales')" class="btn btn-outline">
+              Consultar Operación Express
+            </a>
+          </article>
+
+          <article class="pkg-card featured">
+            <div>
+              <span class="pkg-tier">Enfoque 02 · Más solicitado en empresas</span>
+              <h3>Sistema Control Pro</h3>
+              <p class="pkg-desc">
+                Aplicación web conectada a hojas de cálculo para captura ágil, control de stock/lotes o fuerza de ventas con reglas automáticas.
+              </p>
+              <ul class="pkg-list">
+                <li>Interfaz web rápida para uso en escritorio o celular.</li>
+                <li>Reglas de negocio, permisos por perfil y trazabilidad de registros.</li>
+                <li>Reportes, cotizaciones o vistas de inventario en tiempo real.</li>
+              </ul>
+            </div>
+            <a href="#contacto" onclick="selectTopicFromPkg('control de producción e inventario por lotes')" class="btn btn-amber">
+              Consultar Sistema Control Pro
+            </a>
+          </article>
+
+          <article class="pkg-card">
+            <div>
+              <span class="pkg-tier">Enfoque 03</span>
+              <h3>Suite Operativa a Medida</h3>
+              <p class="pkg-desc">
+                Para operaciones multi-etapa o equipos comerciales que requieren múltiples módulos conectados, respaldos y evolución por fases.
+              </p>
+              <ul class="pkg-list">
+                <li>Arquitectura modular (producción, inventario, pedidos, devoluciones).</li>
+                <li>Controles de integridad, bloqueo de operaciones y pruebas guiadas.</li>
+                <li>Acompañamiento y mejoras iterativas según crecimiento.</li>
+              </ul>
+            </div>
+            <a href="#contacto" onclick="selectTopicFromPkg('toma de pedidos, cotizaciones y reportes de ventas')" class="btn btn-outline">
+              Consultar Suite a Medida
+            </a>
+          </article>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-card">
+            <span class="step-badge">01</span>
+            <h4>Diagnóstico enfocado (15–20 min)</h4>
+            <p>Identificamos dónde ocurre el cuello de botella, qué datos se pierden y cuál es el primer flujo de mayor impacto.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">02</span>
+            <h4>Alcance y propuesta clara</h4>
+            <p>Definimos reglas de negocio, pantallas o automatizaciones, tiempos estimados y condiciones sin rodeos técnicos.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">03</span>
+            <h4>Entrega funcional y adopción</h4>
+            <p>Implementamos por etapas probadas con tu equipo para que el sistema sea útil desde el primer día en operación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Direct Contact & WhatsApp Message Generator -->
+    <section id="contacto" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Contacto directo</span>
+          <h2 class="section-title">Prepara tu consulta en segundos</h2>
+          <p class="section-desc">
+            Elige el tema que más se parece a lo que necesitas resolver hoy y envía el mensaje listo por WhatsApp o escríbeme por correo.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="generator-box">
+            <label for="topic-select" class="form-label">Área o problema a revisar</label>
+            <select id="topic-select" class="form-control" onchange="updateGeneratedMessage()">
+              <option value="Inventario y stock">Inventario y stock</option>
+              <option value="Pedidos y cotizaciones">Pedidos y cotizaciones</option>
+              <option value="Reportes y control manual">Reportes y control manual</option>
+            </select>
+
+            <label for="generated-msg" class="form-label" style="margin-top: 1.1rem;">Mensaje prearmado para WhatsApp</label>
+            <textarea id="generated-msg" class="form-control"></textarea>
+
+            <div class="gen-actions">
+              <button type="button" class="btn btn-amber" onclick="openWhatsAppWithMessage()">
+                Enviar por WhatsApp
+              </button>
+              <button type="button" class="btn btn-outline" onclick="copyGeneratedMessage()">
+                Copiar mensaje
+              </button>
+            </div>
+            <p id="generator-status" class="feedback-line" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="direct-card" aria-label="Información de contacto">
+            <h3>Pedro Bethermyt</h3>
+            <p>
+              Especialista en automatización operativa B2B y aplicaciones web prácticas conectadas a hojas de cálculo.
+            </p>
+
+            <div class="contact-list">
+              <div>
+                <span class="contact-item-title">Teléfono / WhatsApp directo</span>
+                <a
+                  href="https://wa.me/584121976629?text=Hola%20Pedro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-item-value"
+                >
+                  +58 412-1976629
+                </a>
+              </div>
+
+              <div>
+                <span class="contact-item-title">Correo electrónico</span>
+                <div class="email-row">
+                  <a href="mailto:prbethmac@gmail.com" class="contact-item-value">
+                    prbethmac@gmail.com
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyEmailAddress()">
+                    Copiar correo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Pedro Bethermyt</strong> · Automatización Operativa y Aplicaciones Web B2B</div>
+      <div>+58 412-1976629 · prbethmac@gmail.com</div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modal-case-badge" class="case-badge"></span>
+          <h3 id="modal-case-title" class="modal-title"></h3>
+        </div>
+        <button type="button" class="close-btn" aria-label="Cerrar detalle del caso" onclick="closeCaseModal()">
+          &times;
+        </button>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Secciones del caso">
+        <button type="button" class="tab-btn is-active" data-tab="problema" onclick="selectModalTab('problema')">
+          Problema y fricción
+        </button>
+        <button type="button" class="tab-btn" data-tab="solucion" onclick="selectModalTab('solucion')">
+          Solución y reglas
+        </button>
+        <button type="button" class="tab-btn" data-tab="stack" onclick="selectModalTab('stack')">
+          Stack y alcance
+        </button>
+        <button type="button" class="tab-btn" data-tab="impacto" onclick="selectModalTab('impacto')">
+          Qué cambia
+        </button>
+      </div>
+
+      <div id="modal-tab-content" class="modal-content-box"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCaseModal()">Cerrar</button>
+        <button type="button" id="modal-wa-btn" class="btn btn-amber btn-sm">
+          Consultar sobre un caso similar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Configuration & Modular Case Data
+       Add new objects to CASES_DATA to expand the portfolio in the future.
+       ========================================================================== */
+    const CONTACT_CONFIG = {
+      whatsappNumber: "584121976629",
+      email: "prbethmac@gmail.com"
+    };
+
+    const CASES_DATA = [
+      {
+        id: "caso-01-produccion-lotes",
+        code: "Caso 01",
+        category: "inventario",
+        categoryLabel: "Producción e inventario",
+        domain: "Manufactura de alimentos de consumo masivo",
+        title: "Sistema de control de producción, inventario multicapa y trazabilidad por lote",
+        status: "Operativo en mejora continua",
+        defaultTopic: "Inventario y stock",
+        summary:
+          "Aplicación web interna conectada a Google Sheets para gestionar materias primas, mezclas, semi-elaborados, empaque y producto terminado con trazabilidad por lote.",
+        highlights: [
+          "Consumo automático de insumos según receta y reparto FIFO entre lotes con vista previa.",
+          "Control de merma (teórico vs. real), entregas parciales, cierre de lotes y validación previa de stock.",
+          "Acceso por código personal, perfiles con permisos, bloqueo de concurrencia y revisión de dependencias al borrar."
+        ],
+        stack: ["Google Sheets", "Google Apps Script", "Web App móvil", "FIFO por lote", "Permisos por rol"],
+        tabs: {
+          problema: {
+            intro:
+              "El control de materias primas, mezclas, productos intermedios, empaque y producto terminado dependía de registros manuales en hojas de cálculo.",
+            points: [
+              "No había visibilidad en tiempo real del stock disponible por lote ni trazabilidad clara de quién ejecutaba cada movimiento.",
+              "Riesgo de error al descontar insumos, repartir consumos entre lotes o eliminar registros ya usados en etapas posteriores.",
+              "Nomenclatura desigual entre capas y necesidad de aplicar reglas claras de costeo y valorización de inventario."
+            ]
+          },
+          solucion: {
+            intro:
+              "Modelo encadenado de capas con lotes y aplicación web móvil conectada a hojas de cálculo con reglas automáticas.",
+            points: [
+              "Descuento automático de materia prima según receta al registrar mezclas y salidas con reparto FIFO y vista previa antes de confirmar.",
+              "Validación de stock antes de registrar, control de merma (teórico vs. real), entregas parciales, cierre de lotes y solicitud automática por correo.",
+              "Reglas de costeo definidas (promedio ponderado en materia prima, costo congelado por lote en mezclas y FIFO real en producto terminado).",
+              "Acceso por código con perfiles de consulta, registro y ajustes (con motivo obligatorio, resumen y confirmación), más bloqueo de operaciones simultáneas y control de dependencias al borrar."
+            ]
+          },
+          stack: {
+            intro:
+              "Construido sobre herramientas de uso cotidiano con pruebas simuladas y flujos pensados para planta y celular.",
+            points: [
+              "Base de datos y fórmulas en Google Sheets; backend en Google Apps Script con bloqueo, envío de correos y menús operativos.",
+              "Web App en HTML, CSS y JavaScript servida desde Apps Script, con pruebas de simulación de servidor e interfaz móvil.",
+              "Incluye búsquedas flexibles (múltiples palabras, sin tildes ni singular/plural), vistas por código y por lote, y módulos relacionados de valorización y pedidos."
+            ]
+          },
+          impacto: {
+            intro:
+              "Qué cambia en la operación diaria al pasar de anotaciones manuales dispersas a un flujo validado:",
+            points: [
+              "Visibilidad inmediata de existencias por producto y por lote.",
+              "Menor probabilidad de descuadres por cálculos manuales, repartos erróneos o borrados inconsistentes.",
+              "Mayor trazabilidad de movimientos y ajustes, con reglas de nombres unificadas y menor dependencia de una sola persona."
+            ]
+          }
+        }
+      },
+      {
+        id: "caso-02-pedidos-cotizaciones",
+        code: "Caso 02",
+        category: "ventas",
+        categoryLabel: "Pedidos, cotizaciones y ventas",
+        domain: "Fuerza de ventas · Consumo masivo",
+        title: "App web de toma de pedidos, facturación previa, cotizaciones y seguimiento comercial",
+        status: "En uso con despliegue progresivo",
+        defaultTopic: "Pedidos y cotizaciones",
+        summary:
+          "Aplicación web móvil para vendedores y administración que centraliza pedidos, cotizaciones en PDF, cartera por vendedor, devoluciones y métricas de venta.",
+        highlights: [
+          "Flujo guiado de pedido con listas de precios, descuentos validados, barra de totales/kilos, correlativo y envío por WhatsApp.",
+          "Cartera filtrada por vendedor desde la hoja de facturación, revalidación en servidor y alta de clientes con adjunto de RIF comprimido.",
+          "Cotizaciones en PDF desde el teléfono, devoluciones totales o parciales y reportes de ventas por vendedor, semana y mes."
+        ],
+        stack: ["Google Sheets", "Google Apps Script", "Cloudflare", "jsPDF", "WhatsApp"],
+        tabs: {
+          problema: {
+            intro:
+              "Los vendedores tomaban pedidos a mano y los enviaban por chat en texto libre, calculando precios, totales e impuestos manualmente.",
+            points: [
+              "No existía un registro centralizado ni consolidación automática de ventas por vendedor, semana o mes.",
+              "Los clientes nuevos llegaban por mensaje con datos incompletos y el documento fiscal (RIF) viajaba separado con riesgo de extravío.",
+              "La cartera asignada vivía en ERP y hojas de facturación sin filtro práctico en campo; cotizaciones, devoluciones, tasas y datos de pago se manejaban fuera de un flujo común."
+            ]
+          },
+          solucion: {
+            intro:
+              "Aplicación web de un solo archivo conectada a una API JSON en Google Apps Script, con reglas configurables desde hoja de cálculo.",
+            points: [
+              "Acceso por código con vista de equipo/ranking para administrador y vista restringida a lo propio para cada vendedor.",
+              "Selección de cliente (existente o nuevo), lista de precios (moneda local a tasa oficial o divisas) y tipo de documento, con validación de descuentos en servidor, totales en vivo (monto, unidades, kilos), correlativo con bloqueo de concurrencia y envío por WhatsApp.",
+              "Lectura en vivo de cartera por vendedor con alias y revalidación al guardar, alta estructurada con validación telefónica y adjunto de RIF comprimido en el móvil.",
+              "Reportes 'Mis ventas' (mes, semana, últimos 6 meses, ticket promedio y clientes atendidos neto de devoluciones), devoluciones parciales/totales, cotizaciones con generación de PDF corporativo (jsPDF), calculadora de tasa oficial y configuración sin código desde la hoja."
+            ]
+          },
+          stack: {
+            intro:
+              "Arquitectura liviana de bajo costo de infraestructura, probada con simulador local y automatización de interfaz.",
+            points: [
+              "Google Sheets + Google Apps Script como API web JSON con lista blanca de acciones, validación de sesión y bloqueos de concurrencia.",
+              "Frontend estático HTML/CSS/JS desplegado sin costo en Cloudflare, con jsPDF en navegador, enlaces wa.me / Web Share API y consulta de tasa oficial.",
+              "Verificación con Node.js y Playwright, acompañada de guía PDF, presentaciones de adopción y video corto explicativo."
+            ]
+          },
+          impacto: {
+            intro:
+              "Qué cambia para gerencia, facturación y fuerza de ventas al estandarizar el ciclo comercial:",
+            points: [
+              "Menos errores de cálculo en precios, descuentos, impuestos y kilos al centralizar catálogo y validaciones.",
+              "Seguimiento comercial ordenado con correlativos, registro por línea y reportes de ventas y devoluciones sin consolidar a mano.",
+              "Mayor disciplina de cartera, altas de clientes con RIF adjunto, cotizaciones en PDF en minutos y autonomía administrativa desde la hoja."
+            ]
+          }
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       Fictional Sample Dataset — 100% Synthetic Data ("Comercializadora El Ávila")
+       ========================================================================== */
+    const DEMO_VIEWS = {
+      before: {
+        kpis: [
+          { label: "Estado de hojas", value: "4 archivos sueltos" },
+          { label: "Stock por lote", value: "Sin visibilidad" },
+          { label: "Pedidos del día", value: "Chats sin consolidar" },
+          { label: "Riesgo de error", value: "Alto (cálculo manual)" }
+        ],
+        headers: ["Referencia ficticia", "Registro manual actual", "Fricción detectada", "Situación"],
+        rows: [
+          [
+            "Hoja_Bodega_Viejos.xlsx",
+            "Entrada 120 sacos Harina Maíz / Salida 45 / 'revisar lote'",
+            "No indica qué lote salió primero ni quién anotó el movimiento.",
+            '<span class="status-pill status-warn">Desactualizado</span>'
+          ],
+          [
+            "Chat_Ventas_Lunes.txt",
+            "Pedido Distribuidora Centro: 30 cajas + 15 fardos (precio a ojo)",
+            "Descuentos y kilos calculados a mano; sin número correlativo.",
+            '<span class="status-pill status-amber">Revisión manual</span>'
+          ],
+          [
+            "Alta_Cliente_Nuevo",
+            "Datos incompletos y foto de RIF enviada por otro chat",
+            "Riesgo de duplicar cartera o perder el soporte fiscal.",
+            '<span class="status-pill status-warn">Incompleto</span>'
+          ]
+        ],
+        caption:
+          "Vista 'Antes' (ficticia): refleja los problemas típicos cuando los registros se reparten entre hojas editadas a mano y mensajes informales."
+      },
+      after: {
+        kpis: [
+          { label: "Registro central", value: "100% estructurado" },
+          { label: "Salida de lotes", value: "FIFO validado" },
+          { label: "Pedidos / cotiz.", value: "Correlativo + PDF" },
+          { label: "Trazabilidad", value: "Usuario + motivo" }
+        ],
+        headers: ["Código / Folio (demo)", "Movimiento / Documento", "Regla aplicada", "Estado"],
+        rows: [
+          [
+            "MOV-1042 · L-2026-01",
+            "Salida 45 sacos Harina Maíz (Lote antiguo primero)",
+            "Stock validado previamente y descontado del lote más antiguo.",
+            '<span class="status-pill status-ok">Validado</span>'
+          ],
+          [
+            "PED-0819 · Zona Norte",
+            "Pedido con 4 líneas, 380 kg y descuento dentro del tope",
+            "Total calculado automáticamente, folio asignado y listo para envío.",
+            '<span class="status-pill status-ok">Registrado</span>'
+          ],
+          [
+            "COT-0314 · Cliente Demo",
+            "Cotización con vigencia definida y PDF generado al instante",
+            "No altera ventas hasta confirmarse; precio y totales consistentes.",
+            '<span class="status-pill status-amber">Emitida (PDF)</span>'
+          ]
+        ],
+        caption:
+          "Vista 'Después' (ficticia): muestra cómo se ordenan los movimientos y documentos con reglas automáticas y datos de ejemplo de Comercializadora El Ávila."
+      }
+    };
+
+    /* ==========================================================================
+       Render Cases, Filters & Modal Logic
+       ========================================================================== */
+    let activeFilter = "todos";
+    let currentModalCase = null;
+    let currentModalTab = "problema";
+
+    function renderCaseCards() {
+      const grid = document.getElementById("cases-grid");
+      if (!grid) return;
+
+      const filtered = activeFilter === "todos"
+        ? CASES_DATA
+        : CASES_DATA.filter((item) => item.category === activeFilter);
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="case-badge">${escapeHtml(item.code)} · ${escapeHtml(item.categoryLabel)}</span>
+              <span class="case-domain">${escapeHtml(item.domain)}</span>
+            </div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p class="case-summary">${escapeHtml(item.summary)}</p>
+            <ul class="case-highlights">
+              ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+            <div class="case-stack-pills">
+              ${item.stack.map((s) => `<span class="stack-pill">${escapeHtml(s)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="case-footer">
+            <span class="case-status">${escapeHtml(item.status)}</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCaseModal('${item.id}')">
+              Ver detalle por pestañas
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setupFilterButtons() {
+      const bar = document.getElementById("filter-bar");
+      if (!bar) return;
+
+      bar.addEventListener("click", (event) => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+
+        activeFilter = btn.getAttribute("data-filter") || "todos";
+        bar.querySelectorAll(".filter-btn").forEach((el) => {
+          el.classList.toggle("is-active", el === btn);
+        });
+        renderCaseCards();
+      });
+    }
+
+    function openCaseModal(caseId) {
+      const found = CASES_DATA.find((c) => c.id === caseId);
+      if (!found) return;
+
+      currentModalCase = found;
+      currentModalTab = "problema";
+
+      document.getElementById("modal-case-badge").textContent = `${found.code} · ${found.categoryLabel}`;
+      document.getElementById("modal-case-title").textContent = found.title;
+
+      const waBtn = document.getElementById("modal-wa-btn");
+      waBtn.onclick = () => {
+        const msg = `Hola Pedro, vi el ${found.code} (${found.title}) en tu portafolio y me gustaría consultar sobre un proceso similar en mi negocio.`;
+        const url = `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      };
+
+      selectModalTab("problema");
+
+      const modal = document.getElementById("case-modal");
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById("case-modal");
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      currentModalCase = null;
+    }
+
+    function selectModalTab(tabKey) {
+      if (!currentModalCase) return;
+      currentModalTab = tabKey;
+
+      document.querySelectorAll("#case-modal .tab-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-tab") === tabKey);
+      });
+
+      const tabData = currentModalCase.tabs[tabKey];
+      const box = document.getElementById("modal-tab-content");
+      if (!tabData || !box) return;
+
+      box.innerHTML = `
+        <p><strong>${escapeHtml(tabData.intro)}</strong></p>
+        <ul>
+          ${tabData.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    /* ==========================================================================
+       Fictional Demo View Switcher
+       ========================================================================== */
+    function switchDemoView(mode) {
+      const data = DEMO_VIEWS[mode] || DEMO_VIEWS.after;
+      const beforeBtn = document.getElementById("tab-before");
+      const afterBtn = document.getElementById("tab-after");
+
+      if (beforeBtn && afterBtn) {
+        const isBefore = mode === "before";
+        beforeBtn.classList.toggle("is-active", isBefore);
+        beforeBtn.setAttribute("aria-selected", String(isBefore));
+        afterBtn.classList.toggle("is-active", !isBefore);
+        afterBtn.setAttribute("aria-selected", String(!isBefore));
+      }
+
+      const kpiContainer = document.getElementById("demo-kpis");
+      if (kpiContainer) {
+        kpiContainer.innerHTML = data.kpis.map((k) => `
+          <div class="kpi-box">
+            <div class="kpi-label">${escapeHtml(k.label)}</div>
+            <div class="kpi-val">${escapeHtml(k.value)}</div>
+          </div>
+        `).join("");
+      }
+
+      const thead = document.getElementById("demo-thead");
+      if (thead) {
+        thead.innerHTML = `<tr>${data.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+      }
+
+      const tbody = document.getElementById("demo-tbody");
+      if (tbody) {
+        tbody.innerHTML = data.rows.map((row) => `
+          <tr>
+            <td><strong>${escapeHtml(row[0])}</strong></td>
+            <td>${escapeHtml(row[1])}</td>
+            <td>${escapeHtml(row[2])}</td>
+            <td>${row[3]}</td>
+          </tr>
+        `).join("");
+      }
+
+      const caption = document.getElementById("demo-caption");
+      if (caption) {
+        caption.textContent = data.caption;
+      }
+    }
+
+    /* ==========================================================================
+       WhatsApp Message Generator & Clipboard Helpers
+       ========================================================================== */
+    function buildTopicSentence(topic) {
+      if (topic === "Inventario y stock") {
+        return "ordenar el control de inventario, movimientos o lotes";
+      }
+      if (topic === "Pedidos y cotizaciones") {
+        return "agilizar la toma de pedidos, cotizaciones y seguimiento comercial";
+      }
+      return "automatizar reportes y reducir el control manual en hojas";
+    }
+
+    function updateGeneratedMessage() {
+      const selectEl = document.getElementById("topic-select");
+      const msgEl = document.getElementById("generated-msg");
+      if (!selectEl || !msgEl) return;
+      const topic = selectEl.value;
+      msgEl.value = `Hola Pedro, vi tu portafolio y me gustaría conversar en una llamada corta sobre cómo ${buildTopicSentence(topic)} (${topic}).`;
+    }
+
+    function selectTopicFromPkg(pkgTopicValue) {
+      const selectEl = document.getElementById("topic-select");
+      if (!selectEl) return;
+      if (pkgTopicValue.includes("inventario")) {
+        selectEl.value = "Inventario y stock";
+      } else if (pkgTopicValue.includes("pedidos")) {
+        selectEl.value = "Pedidos y cotizaciones";
+      } else {
+        selectEl.value = "Reportes y control manual";
+      }
+      updateGeneratedMessage();
+    }
+
+    function openWhatsAppWithMessage() {
+      const msgEl = document.getElementById("generated-msg");
+      const text = (msgEl && msgEl.value.trim()) || "Hola Pedro, vi tu portafolio y me gustaría conversar.";
+      const url = `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function setFeedback(text) {
+      const statusEl = document.getElementById("generator-status");
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      window.clearTimeout(setFeedback._timer);
+      setFeedback._timer = window.setTimeout(() => {
+        statusEl.textContent = "";
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => setFeedback(successMessage))
+          .catch(() => fallbackExecCopy(text, successMessage));
+      } else {
+        fallbackExecCopy(text, successMessage);
+      }
+    }
+
+    function fallbackExecCopy(text, successMessage) {
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.focus();
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        setFeedback(ok ? successMessage : "No se pudo copiar automáticamente; copia el texto manualmente.");
+      } catch (_err) {
+        setFeedback("No se pudo copiar automáticamente; copia el texto manualmente.");
+      }
+    }
+
+    function copyGeneratedMessage() {
+      const msgEl = document.getElementById("generated-msg");
+      if (!msgEl) return;
+      copyTextToClipboard(msgEl.value, "Mensaje copiado al portapapeles.");
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard(CONTACT_CONFIG.email, `Correo ${CONTACT_CONFIG.email} copiado.`);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       Initialization & Global Keyboard/Backdrop Listeners
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCaseCards();
+      setupFilterButtons();
+      switchDemoView("after");
+      updateGeneratedMessage();
+
+      const modal = document.getElementById("case-modal");
+      if (modal) {
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) {
+            closeCaseModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeCaseModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
